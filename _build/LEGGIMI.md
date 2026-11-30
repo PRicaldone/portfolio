@@ -7,8 +7,8 @@ ricostruzione, senza avvisare nessuno.
 ## Il flusso
 
 ```sh
-python3 _build/build.py    # produce 28 pagine, quattordici per lingua
-python3 _build/test.py     # 1000 controlli — devono passare prima di ogni push
+python3 _build/build.py    # produce 18 pagine, nove per lingua
+python3 _build/test.py     # 819 controlli — devono passare prima di ogni push
 git add -A && git commit && git push origin main
 ```
 
