@@ -167,6 +167,10 @@ about = open(ALL["about/index.html"], encoding="utf-8").read()
 check("1968" in about, "About non porta il blocco fattuale")
 check("paolo-ricaldone.jpg" in about, "About non porta il ritratto")
 
+check('class="screening"' not in about, "le proiezioni stanno ancora in About: hanno la loro pagina")
+scr = open(ALL["screenings/index.html"], encoding="utf-8").read()
+check(scr.count('class="screening"') >= 1, "Screenings non porta le proiezioni")
+
 contact = open(ALL["contact/index.html"], encoding="utf-8").read()
 check("mailto:" in contact, "Contact non ha l'email cliccabile")
 check(sum("mailto:" in open(p, encoding='utf-8').read() for p in ALL.values()) == 2,

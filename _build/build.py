@@ -220,7 +220,7 @@ SOCIAL = [("Instagram", "https://www.instagram.com/pricaldone.art/", "@pricaldon
 
 T = {
  "en": {"other": "IT",
-   "nav": [("works/", "Works"), ("writing/", "Writing"), ("about/", "About"), ("contact/", "Contact")],
+   "nav": [("works/", "Works"), ("screenings/", "Screenings"), ("writing/", "Writing"), ("about/", "About"), ("contact/", "Contact")],
    "skip": "Skip to content", "play": "Play", "pause": "Pause", "replay": "Play again",
    "collection_title": "The Stage — Acts of a Lucid Silence",
    "collection_frame": "A trilogy of 1/1 video works on a bare stage. Each act stages a single emotional state, present from the first frame, isolated from its cause.",
@@ -238,7 +238,7 @@ T = {
    "city": "Turin, Italy", "l_email": "Email", "l_studio": "Studio",
    "copyright": "© Paolo Ricaldone. All rights reserved."},
  "it": {"other": "EN",
-   "nav": [("works/", "Opere"), ("writing/", "Scritti"), ("about/", "Chi sono"), ("contact/", "Contatti")],
+   "nav": [("works/", "Opere"), ("screenings/", "Proiezioni"), ("writing/", "Scritti"), ("about/", "Chi sono"), ("contact/", "Contatti")],
    "skip": "Vai al contenuto", "play": "Riproduci", "pause": "Metti in pausa", "replay": "Rivedi",
    "collection_title": "The Stage — Acts of a Lucid Silence",
    "collection_frame": "Una trilogia di opere video 1/1 su un palco spoglio. Ogni atto mette in scena un singolo stato emotivo, presente dal primo istante, isolato dalla sua causa.",
@@ -455,16 +455,32 @@ def build(lang):
       <div class="facts">
 {par(FACTS[lang], "        ")}
       </div>
-      <div class="facts">
-        <p class="eyebrow">{SCREENINGS[lang][0]}</p>
-{chr(10).join(f'        <div class="screening">{chr(10)}{par(v, "          ")}{chr(10)}        </div>' for v in SCREENINGS[lang][1])}
-      </div>
     </article>
   </div>"""
     emit(pre + "about/index.html",
          shell(lang, d + 1, f"{t['about']} — Paolo Ricaldone",
                "Paolo Ricaldone — Turin, 1968. Single-channel video without sound, made entirely in CGI.",
                body, alt_of("about/index.html"), current="about/"))
+
+    # ---- Screenings: le proiezioni, pagina propria dal 30 nov 2026 (Paolo: «sì
+    # procedi con /screenings/ per ora senza foto»). Fino ad allora stavano in fondo
+    # ad About; il 18 ott 2026 Paolo aveva rinviato la pagina propria perché «due
+    # voci non fanno ancora una sezione», e al 30 nov erano sei. Le righe restano la
+    # copia di Proiezioni / Festival del master del CV: si cambiano lì, poi qui.
+    # Nessuna etichetta «upcoming»: ogni riga porta la sua data, e un'etichetta invecchia.
+    label = SCREENINGS[lang][0]
+    items = "\n".join(f'      <div class="screening">{chr(10)}{par(v, "        ")}{chr(10)}      </div>'
+                      for v in SCREENINGS[lang][1])
+    body = f"""  <div class="page page--reading">
+    <div class="page-heading"><h1>{label}</h1></div>
+    <div class="screenings">
+{items}
+    </div>
+  </div>"""
+    emit(pre + "screenings/index.html",
+         shell(lang, d + 1, f"{label} — Paolo Ricaldone",
+               f"Paolo Ricaldone — {label.lower()}.",
+               body, alt_of("screenings/index.html"), current="screenings/"))
 
     # ---- Contact: elenco con etichette, forma presa dalla versione di Kimi
     rows = [(t['l_email'], f'<a href="mailto:{EMAIL}">{EMAIL}</a>'),

@@ -366,7 +366,11 @@ cite{ font-style:normal; }
 .facts p{ margin:0 0 .35rem; }
 .facts em{ font-style:normal; color:var(--text); }
 .screening + .screening{ margin-top:1.8rem; }
-.facts .eyebrow{ margin-bottom:1.8rem; }
+
+/* Screenings: pagina propria dal 30 nov 2026, stessa voce di quando stavano in About */
+.screenings{ font-size:var(--fs-note); color:var(--soft-text); }
+.screenings p{ margin:0 0 .35rem; }
+.screenings em{ font-style:normal; color:var(--text); }
 
 @media (min-width:820px){
   .page--about{ display:grid; grid-template-columns:11rem minmax(0,var(--reading-width));
