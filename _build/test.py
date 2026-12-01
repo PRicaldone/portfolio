@@ -34,6 +34,16 @@ def pages():
                 yield os.path.relpath(p, ROOT).replace(os.sep, "/"), p
 
 ALL = dict(pages())
+
+# Gli anni che una pagina può mostrare fuori dalle proiezioni: quelli delle opere,
+# letti dal testo di build.py (WORKS, campo "year"), più il 1968 della bio. L'anno di
+# un'opera lo decide Paolo, e sta nella sua scheda: il test non lo deduce, lo legge.
+# Fino al 1 dic 2026 gli anni ammessi erano scritti a mano, «2026» e «1968»; ora,
+# quando Paolo dà a un'opera un anno diverso dal 2026, il test lo accetta senza
+# correzioni (prompt audit del 1 dic 2026; Paolo: «gli anni delle opere li decido io»).
+# Si legge il testo, non si importa il modulo, che costruirebbe.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "build.py"), encoding="utf-8") as _f:
+    ANNI_AMMESSI = set(re.findall(r'"year":\s*"(\d{4})"', _f.read())) | {"1968"}
 EN = {k: v for k, v in ALL.items() if not k.startswith("it/")}
 IT = {k: v for k, v in ALL.items() if k.startswith("it/")}
 
@@ -115,7 +125,7 @@ for rel, path in ALL.items():
     fuori = re.sub(r'<div class="screening">.*?</div>', " ", t, flags=re.S)
     fuori = re.sub(r"\d{3,4}\s*×\s*\d{3,4}", "", re.sub(r"<[^>]+>", " ", fuori).lower())
     for y in re.findall(r"\b(19\d\d|20\d\d)\b", fuori):
-        check(y in ("2026", "1968"), f"{rel}: anno inatteso in pagina → {y}")
+        check(y in ANNI_AMMESSI, f"{rel}: anno inatteso in pagina → {y}")
 
 # ------------------------------------------------------------ struttura viva
 
