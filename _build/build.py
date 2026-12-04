@@ -49,6 +49,9 @@ REWRITES = [
      "I give body to emotion by staging space, matter, light, and time."),
     ("Do corpo a questa energia mettendo in scena spazio, materia, luce e tempo.",
      "Do corpo all'emozione mettendo in scena spazio, materia, luce e tempo."),
+    # 4 dic 2026, Paolo: «si sostituisci con brevi» (pensiero-artistico.md riga 104)
+    ("(short works, 30 to 90 seconds, with an internal arc)", "(short works, with an internal arc)"),
+    ("(opere brevi, 30-90 secondi, con arco interno)", "(opere brevi, con arco interno)"),
 ]
 
 def revise(s):
