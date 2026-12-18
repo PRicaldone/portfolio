@@ -203,6 +203,22 @@ SCREENINGS = {
    "a cura di Liberty Antonia Sadler e Jhenelle White"]]),
 }
 
+# Laurel delle proiezioni, nello stesso ordine delle righe di SCREENINGS (18 dic 2026).
+# Stringa vuota = nessuna grafica ancora: la riga resta, il laurel si aggiunge quando arriva.
+# File in assets/screenings/, alti 300 px; sorgenti in Studio/output/media/opere/ nel vault.
+SCREENING_LAURELS = ["",                  # Traverse: nessun laurel né logo ancora
+                     "liminalcinema.png", # laurel dell'ente
+                     "classwaroom.png",   # nostra grafica, logo dell'ente
+                     "goyang.png",        # laurel dell'ente, versione bianca
+                     "pebbles.png",       # laurel dell'ente
+                     "htagcine.png",      # nostra grafica, logo dell'ente
+                     "tiva.png",          # nostra grafica, logo dell'ente
+                     "microacts.png"]     # laurel dell'ente
+SCREENING_LAURELS_SIZE = {"liminalcinema.png": (785, 300), "classwaroom.png": (610, 300),
+                          "goyang.png": (463, 300), "pebbles.png": (237, 300),
+                          "htagcine.png": (476, 300), "tiva.png": (631, 300),
+                          "microacts.png": (456, 300)}
+
 # Opere — dati dai record del vault. Nessun dato dedotto.
 WORKS = [
  # Un file per opera, lo stesso in Home e nella pagina opera: cambia solo chi
@@ -481,9 +497,22 @@ def build(lang):
     # voci non fanno ancora una sezione», e al 30 nov erano sei. Le righe restano la
     # copia di Proiezioni / Festival del master del CV: si cambiano lì, poi qui.
     # Nessuna etichetta «upcoming»: ogni riga porta la sua data, e un'etichetta invecchia.
+    # Il laurel accanto a ogni riga, piccolo e senza still sotto (Paolo, 18 dic 2026:
+    # «sì laurel da solo piccolo come hai proposto, e se non lo abbiamo mettiamo
+    # grafica che abbiamo fatto noi»; «mettili subito li aggiorniamo poi man mano»).
+    # Il laurel dell'ente dove c'è; dove l'ente ha dato solo il logo, la nostra
+    # grafica OFFICIAL SELECTION + logo, ritagliata dall'annuncio senza lo still.
+    # alt vuoto: la riga accanto dice già tutto, il lettore di schermo non lo ripete.
     label = SCREENINGS[lang][0]
-    items = "\n".join(f'      <div class="screening">{chr(10)}{par(v, "        ")}{chr(10)}      </div>'
-                      for v in SCREENINGS[lang][1])
+    assert len(SCREENING_LAURELS) == len(SCREENINGS[lang][1])
+    def laurel(f):
+        if not f:
+            return ""
+        w, h = SCREENING_LAURELS_SIZE[f]
+        return (f'        <img class="screening__laurel" src="{up(d + 1)}assets/screenings/{f}" '
+                f'alt="" width="{w}" height="{h}" loading="lazy" decoding="async">\n')
+    items = "\n".join(f'      <div class="screening">{chr(10)}{laurel(f)}{par(v, "        ")}{chr(10)}      </div>'
+                      for v, f in zip(SCREENINGS[lang][1], SCREENING_LAURELS))
     body = f"""  <div class="page page--reading">
     <div class="page-heading"><h1>{label}</h1></div>
     <div class="screenings">
