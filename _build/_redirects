@@ -6,6 +6,17 @@
 /_source/*   /404   404!
 /_build/*    /404   404!
 
+# --- documenti di lavoro: versionati, non pubblicati (23 dic 2026) ----------
+# Stanno nel repo perché dicono come il sito è stato costruito e come si prepara
+# il video, ma un file che esiste viene servito a chi ne conosce l'indirizzo:
+# fino al 23 dic 2026 si aprivano tutti e quattro. Netlify non accetta un jolly
+# sull'estensione, quindi una riga per file; test.py controlla che ogni .md
+# fuori da _build/ e _source/ abbia la sua.
+/DECISIONI.md                   /404   404!
+/CONFRONTO.md                   /404   404!
+/README.md                      /404   404!
+/assets/RICETTA-VIDEO-SITO.md   /404   404!
+
 # Reindirizzamenti — da pubblicare in radice al momento dello switch.
 #
 # Gli indirizzi del sito attuale non devono morire: chi ha salvato un link lo

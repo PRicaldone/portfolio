@@ -8,7 +8,7 @@ ricostruzione, senza avvisare nessuno.
 
 ```sh
 python3 _build/build.py    # produce 18 pagine, nove per lingua, più sitemap.xml e robots.txt
-python3 _build/test.py     # 859 controlli — devono passare prima di ogni push
+python3 _build/test.py     # 864 controlli — devono passare prima di ogni push
 git add -A && git commit && git push origin main
 ```
 
@@ -34,6 +34,8 @@ deve fermarlo a mano. I controlli automatici prima, `curl` dopo, e il giudizio v
 - **`_redirects`** — la fonte; la copia in radice è quella che Netlify legge. **Si modifica
   qui**, poi si copia. Blocca anche `/_source/*` e `/_build/*`, che sono versionati ma non
   vanno serviti.
+  Blocca allo stesso modo i documenti di lavoro in `.md` fuori da queste due cartelle, una
+  riga per file: un `.md` nuovo senza la sua riga fa fallire `test.py`.
 - **`_source/`** (fuori da questa cartella) — gli snapshot del sito precedente, da cui i
   testi vengono estratti. Non si toccano: sono la ragione per cui il pensiero pubblicato è
   identico al master nel vault.

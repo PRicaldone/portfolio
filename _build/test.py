@@ -217,6 +217,21 @@ _rb = os.path.join(ROOT, "robots.txt")
 check(os.path.isfile(_rb) and f"Sitemap: {SITE}/sitemap.xml" in open(_rb, encoding="utf-8").read(),
       "robots.txt non indica la sitemap")
 
+# Documenti di lavoro (23 dic 2026): un .md che sta nel repo fuori da _build/ e _source/
+# viene servito a chi ne conosce l'indirizzo, quindi ognuno deve avere la sua regola 404
+# forzata in _redirects. E la copia in radice, quella che Netlify legge, deve essere
+# uguale alla fonte in _build/.
+red = open(os.path.join(ROOT, "_redirects"), encoding="utf-8").read()
+check(red == open(os.path.join(ROOT, "_build", "_redirects"), encoding="utf-8").read(),
+      "_redirects in radice è diverso dalla fonte in _build/")
+for d, dirs, fs in os.walk(ROOT):
+    dirs[:] = [x for x in dirs if not x.startswith(".") and x not in SKIP]
+    for f in sorted(fs):
+        if f.endswith(".md"):
+            rel = "/" + os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, "/")
+            check(re.search(rf"^{re.escape(rel)}\s+/404\s+404!\s*$", red, flags=re.M) is not None,
+                  f"{rel}: documento di lavoro servito dal sito, manca la regola 404 in _redirects")
+
 # ----------------------------------------------------------------- esito
 
 print(f"{checks} controlli su {len(ALL)} pagine")
