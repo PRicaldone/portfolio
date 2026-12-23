@@ -8,7 +8,7 @@ ricostruzione, senza avvisare nessuno.
 
 ```sh
 python3 _build/build.py    # produce 18 pagine, nove per lingua, più sitemap.xml e robots.txt
-python3 _build/test.py     # 864 controlli — devono passare prima di ogni push
+python3 _build/test.py     # 885 controlli — devono passare prima di ogni push
 git add -A && git commit && git push origin main
 ```
 
@@ -36,6 +36,11 @@ deve fermarlo a mano. I controlli automatici prima, `curl` dopo, e il giudizio v
   vanno serviti.
   Blocca allo stesso modo i documenti di lavoro in `.md` fuori da queste due cartelle, una
   riga per file: un `.md` nuovo senza la sua riga fa fallire `test.py`.
+- **I laurel di Screenings** (`assets/screenings/`) — entrano in **WebP quasi senza perdita**,
+  mai in PNG (Paolo, 23 dic 2026): dal PNG alto 300 px,
+  `cwebp -near_lossless 60 -z 9 laurel.png -o assets/screenings/nome.webp`, poi il nome in
+  `SCREENING_LAURELS` e le misure in `SCREENING_LAURELS_SIZE`. `test.py` ferma un file che
+  non è `.webp`, che pesa più di 40 KB o che nessuna riga usa.
 - **`_source/`** (fuori da questa cartella) — gli snapshot del sito precedente, da cui i
   testi vengono estratti. Non si toccano: sono la ragione per cui il pensiero pubblicato è
   identico al master nel vault.

@@ -217,6 +217,17 @@ _rb = os.path.join(ROOT, "robots.txt")
 check(os.path.isfile(_rb) and f"Sitemap: {SITE}/sitemap.xml" in open(_rb, encoding="utf-8").read(),
       "robots.txt non indica la sitemap")
 
+# Laurel delle proiezioni (23 dic 2026): in WebP, leggeri e tutti usati. Un PNG alto 300 px
+# pesava fino a 74 KB, lo stesso laurel in WebP quasi senza perdita sta sotto i 30: il tetto
+# a 40 KB ferma un file entrato senza conversione. Il comando sta in build.py, sopra
+# SCREENING_LAURELS.
+_ld = os.path.join(ROOT, "assets", "screenings")
+for f in sorted(x for x in os.listdir(_ld) if not x.startswith(".")):
+    check(f.endswith(".webp"), f"assets/screenings/{f}: il laurel non è in WebP")
+    check(os.path.getsize(os.path.join(_ld, f)) <= 40 * 1024,
+          f"assets/screenings/{f}: pesa più di 40 KB, va convertito")
+    check(f in scr, f"assets/screenings/{f}: file che nessuna riga di Screenings usa")
+
 # Documenti di lavoro (23 dic 2026): un .md che sta nel repo fuori da _build/ e _source/
 # viene servito a chi ne conosce l'indirizzo, quindi ognuno deve avere la sua regola 404
 # forzata in _redirects. E la copia in radice, quella che Netlify legge, deve essere

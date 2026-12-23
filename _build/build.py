@@ -206,18 +206,24 @@ SCREENINGS = {
 # Laurel delle proiezioni, nello stesso ordine delle righe di SCREENINGS (18 dic 2026).
 # Stringa vuota = nessuna grafica ancora: la riga resta, il laurel si aggiunge quando arriva.
 # File in assets/screenings/, alti 300 px; sorgenti in Studio/output/media/opere/ nel vault.
+# Ogni laurel entra in WebP quasi senza perdita, mai in PNG (Paolo, 23 dic 2026: «alleggerisci
+# i laurel e scrivilo anche per ricordarti quando aggiungeremo altri laurel»):
+#   cwebp -near_lossless 60 -z 9 laurel-300px.png -o assets/screenings/nome.webp
+# I sette del 23 dic sono passati da 343 a 122 KB, con una differenza massima di 4 livelli
+# su 255 rispetto al PNG. I colori dell'ente restano; il PNG sorgente resta nel vault.
+# test.py ferma un file che non è .webp o che pesa più di 40 KB.
 SCREENING_LAURELS = ["",                  # Traverse: nessun laurel né logo ancora
-                     "liminalcinema.png", # laurel dell'ente
-                     "classwaroom.png",   # nostra grafica, logo dell'ente
-                     "goyang.png",        # laurel dell'ente, versione bianca
-                     "pebbles.png",       # laurel dell'ente
-                     "htagcine.png",      # nostra grafica, logo dell'ente
-                     "tiva.png",          # nostra grafica, logo dell'ente
-                     "microacts.png"]     # laurel dell'ente
-SCREENING_LAURELS_SIZE = {"liminalcinema.png": (785, 300), "classwaroom.png": (610, 300),
-                          "goyang.png": (463, 300), "pebbles.png": (237, 300),
-                          "htagcine.png": (476, 300), "tiva.png": (631, 300),
-                          "microacts.png": (456, 300)}
+                     "liminalcinema.webp", # laurel dell'ente
+                     "classwaroom.webp",   # nostra grafica, logo dell'ente
+                     "goyang.webp",        # laurel dell'ente, versione bianca
+                     "pebbles.webp",       # laurel dell'ente
+                     "htagcine.webp",      # nostra grafica, logo dell'ente
+                     "tiva.webp",          # nostra grafica, logo dell'ente
+                     "microacts.webp"]     # laurel dell'ente
+SCREENING_LAURELS_SIZE = {"liminalcinema.webp": (785, 300), "classwaroom.webp": (610, 300),
+                          "goyang.webp": (463, 300), "pebbles.webp": (237, 300),
+                          "htagcine.webp": (476, 300), "tiva.webp": (631, 300),
+                          "microacts.webp": (456, 300)}
 
 # Opere — dati dai record del vault. Nessun dato dedotto.
 WORKS = [
