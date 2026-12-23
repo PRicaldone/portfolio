@@ -550,4 +550,31 @@ for _path, _html in PAGES:
     with open(_p, "w", encoding="utf-8") as f:
         f.write(_html)
 
+# Sitemap e robots.txt (23 dic 2026, Paolo: «ok aggiungi la sitemap»). Una voce per pagina
+# generata, con l'indirizzo come lo serve Netlify, cioè la cartella senza index.html, e le
+# due gemelle dichiarate per lingua con l'indirizzo intero: quello nelle pagine è relativo.
+# Nessun <lastmod>: una data non tenuta è una data morta. robots.txt porta solo l'indirizzo
+# della sitemap: le regole sui crawler le antepone Cloudflare al file che trova qui, e
+# senza questo file le serviva da solo. Con PREVIEW=1 non si scrivono: una sitemap non
+# elenca pagine marcate noindex.
+def address(path):
+    return f"{SITE}/{path[:-len('index.html')]}"
+
+if not PREVIEW:
+    _urls = []
+    for _path, _ in PAGES:
+        _en = _path[3:] if _path.startswith("it/") else _path
+        _urls.append(f"""  <url>
+    <loc>{address(_path)}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{address(_en)}"/>
+    <xhtml:link rel="alternate" hreflang="it" href="{address('it/' + _en)}"/>
+  </url>""")
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+                + "\n".join(_urls) + "\n</urlset>\n")
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"Sitemap: {SITE}/sitemap.xml\n")
+
 print(f"{len(PAGES)} pagine generate")

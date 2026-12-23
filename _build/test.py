@@ -12,6 +12,7 @@ Esce con codice 1 se un controllo fallisce, così si può incatenare al build.
 """
 
 import os, re, sys
+import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP = ("_source", "_build")
@@ -43,7 +44,8 @@ ALL = dict(pages())
 # correzioni (prompt audit del 1 dic 2026; Paolo: «gli anni delle opere li decido io»).
 # Si legge il testo, non si importa il modulo, che costruirebbe.
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "build.py"), encoding="utf-8") as _f:
-    ANNI_AMMESSI = set(re.findall(r'"year":\s*"(\d{4})"', _f.read())) | {"1968"}
+    _BUILD = _f.read()
+ANNI_AMMESSI = set(re.findall(r'"year":\s*"(\d{4})"', _BUILD)) | {"1968"}
 EN = {k: v for k, v in ALL.items() if not k.startswith("it/")}
 IT = {k: v for k, v in ALL.items() if k.startswith("it/")}
 
@@ -185,6 +187,35 @@ contact = open(ALL["contact/index.html"], encoding="utf-8").read()
 check("mailto:" in contact, "Contact non ha l'email cliccabile")
 check(sum("mailto:" in open(p, encoding='utf-8').read() for p in ALL.values()) == 2,
       "l'email compare fuori da Contact: deve stare solo lì (una volta per lingua)")
+
+# Sitemap e robots.txt (23 dic 2026): una voce per pagina generata e nessuna in più, ogni
+# voce con le due gemelle, e robots.txt che la indica. Gli indirizzi sono quelli serviti,
+# la cartella senza index.html. Il dominio si legge da build.py, come gli anni.
+SITE = re.search(r"^SITE = '([^']+)'", _BUILD, flags=re.M).group(1)
+
+def indirizzo(rel):
+    return f"{SITE}/{rel[:-len('index.html')]}"
+
+_sm = os.path.join(ROOT, "sitemap.xml")
+check(os.path.isfile(_sm), "manca sitemap.xml")
+sm = open(_sm, encoding="utf-8").read() if os.path.isfile(_sm) else ""
+try:
+    ET.fromstring(sm)
+    _xml = True
+except ET.ParseError:
+    _xml = False
+check(_xml, "sitemap.xml non è XML valido")
+locs = re.findall(r"<loc>([^<]+)</loc>", sm)
+check(sorted(locs) == sorted(indirizzo(k) for k in ALL),
+      "la sitemap non elenca esattamente le pagine generate")
+for blocco in re.findall(r"<url>(.*?)</url>", sm, flags=re.S):
+    loc = re.search(r"<loc>([^<]+)</loc>", blocco).group(1)
+    alt = dict(re.findall(r'hreflang="(en|it)" href="([^"]+)"', blocco))
+    check(set(alt) == {"en", "it"} and loc in alt.values() and all(a in locs for a in alt.values()),
+          f"sitemap: gemelle mancanti o rotte per {loc}")
+_rb = os.path.join(ROOT, "robots.txt")
+check(os.path.isfile(_rb) and f"Sitemap: {SITE}/sitemap.xml" in open(_rb, encoding="utf-8").read(),
+      "robots.txt non indica la sitemap")
 
 # ----------------------------------------------------------------- esito
 

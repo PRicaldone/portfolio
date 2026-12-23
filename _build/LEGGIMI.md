@@ -7,8 +7,8 @@ ricostruzione, senza avvisare nessuno.
 ## Il flusso
 
 ```sh
-python3 _build/build.py    # produce 18 pagine, nove per lingua
-python3 _build/test.py     # 819 controlli — devono passare prima di ogni push
+python3 _build/build.py    # produce 18 pagine, nove per lingua, più sitemap.xml e robots.txt
+python3 _build/test.py     # 859 controlli — devono passare prima di ogni push
 git add -A && git commit && git push origin main
 ```
 
@@ -25,7 +25,12 @@ deve fermarlo a mano. I controlli automatici prima, `curl` dopo, e il giudizio v
 - **`test.py`** — parità fra le lingue, riferimenti che risolvono, nessuna pagina senza
   barra o senza titolo, la Home che parte senza JavaScript, l'indice Works senza video,
   una pagina per opera e nessuna pagina di appunto, l'email solo in Contact, nessuna parola vietata,
-  nessun anno diverso da 2026 e 1968.
+  nessun anno diverso da 2026 e 1968, la sitemap che elenca le pagine generate e nessuna in più.
+- **`sitemap.xml` e `robots.txt`** (in radice, dal 23 dic 2026) — li scrive `build.py`, non si
+  toccano a mano. La sitemap ha una voce per pagina con le due gemelle per lingua;
+  `robots.txt` porta solo il suo indirizzo, perché le regole sui crawler le antepone
+  Cloudflare al file che trova qui. Dopo un deploy che li tocca si controlla con `curl` che
+  in `robots.txt` ci siano tutte e due le parti, il blocco di Cloudflare e la riga `Sitemap:`.
 - **`_redirects`** — la fonte; la copia in radice è quella che Netlify legge. **Si modifica
   qui**, poi si copia. Blocca anche `/_source/*` e `/_build/*`, che sono versionati ma non
   vanno serviti.
